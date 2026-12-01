@@ -19,7 +19,7 @@
     "@next/third-parties": "16.4.6",
     "next": "16.4.6",
     "react": "19.0.0",
-    "react-dom": "19.0.0"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261127.1",
@@ -28,7 +28,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "19.0.8",
-    "@types/react-dom": "19.0.3",
+    "@types/react-dom": "19.3.0",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
     "postcss": "^8.5.33",
@@ -38,7 +38,7 @@
   },
   "overrides": {
     "@types/react": "19.0.8",
-    "@types/react-dom": "19.0.3",
+    "@types/react-dom": "19.3.0",
     "@node-minify/core": {
       "glob": "^10.5.0"
     }
