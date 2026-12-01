@@ -18,7 +18,7 @@
   "dependencies": {
     "@next/third-parties": "16.4.6",
     "next": "16.4.6",
-    "react": "19.0.0",
+    "react": "19.3.1",
     "react-dom": "19.0.0"
   },
   "devDependencies": {
@@ -27,7 +27,7 @@
     "@opennextjs/cloudflare": "^1.20.19",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
-    "@types/react": "19.0.8",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.0.3",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
@@ -37,7 +37,7 @@
     "wrangler": "^4.168.0"
   },
   "overrides": {
-    "@types/react": "19.0.8",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.0.3",
     "@node-minify/core": {
       "glob": "^10.5.0"
