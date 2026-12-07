@@ -31,7 +31,7 @@
     "@types/react-dom": "19.0.3",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.1.5",
     "typescript": "^7.0.2",
     "wrangler": "^4.169.0"
