@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 
+// The production origin. canonical, og:image, robots.txt and sitemap.xml are
+// built from it. git-first-commit.pages.dev is only a redirect now, so pointing
+// metadataBase there sent every og:image and relative URL through a 301.
+export const SITE_URL = "https://git-first-commit.1o6.workers.dev";
+
 export const DEFAULT_METADATA: Metadata = {
-  metadataBase: new URL("https://git-first-commit.pages.dev"),
+  metadataBase: new URL(SITE_URL),
   title: "Git First Commit",
   description: "Find the first commit of any GitHub repository",
   authors: {
@@ -25,10 +30,8 @@ export const DEFAULT_METADATA: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
-  robots: {
-    index: false,
-    follow: false,
-  },
+  // Pages are indexable by default. The 404 and the privacy page opt out on
+  // their own, and preview Workers are kept out by robots.ts.
 };
 
 export const GITHUB_REPOSITORY_NAME_REGEX =

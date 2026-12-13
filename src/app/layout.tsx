@@ -15,6 +15,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   ...DEFAULT_METADATA,
+  // Repository pages override this with their own path.
+  alternates: { canonical: "/" },
 };
 
 export default function RootLayout({
