@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { DEFAULT_METADATA } from "@/constants";
-import { GitHubRepository } from "@/db";
+import { loadRepository } from "./data";
 
 type Params = Promise<{ username: string; repositoryName: string }>;
 
-// The page itself is a client component that fetches after load, so without
-// this every repository page went out with the site's generic title and no
-// canonical: to a crawler, 375 identical pages. The title and description are
-// rendered on the server from D1 instead.
+// Before the page was rendered on the server, every repository page went out
+// with the site's generic title and no canonical: to a crawler, 375 identical
+// pages. The title and description come from D1 (loadRepository, shared with
+// page.tsx and deduplicated per request).
 export async function generateMetadata({
   params,
 }: {
@@ -18,17 +17,10 @@ export async function generateMetadata({
   const path = `/${username}/${repositoryName}`;
   const fullName = `${decodeURIComponent(username)}/${decodeURIComponent(repositoryName)}`;
 
-  let data: Awaited<ReturnType<GitHubRepository["GetRepositoryWithCommits"]>> =
-    null;
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    data = await new GitHubRepository(env.DB).GetRepositoryWithCommits(
-      decodeURIComponent(username),
-      decodeURIComponent(repositoryName),
-    );
-  } catch (error) {
-    console.error("generateMetadata:", error);
-  }
+  const data = await loadRepository(
+    decodeURIComponent(username),
+    decodeURIComponent(repositoryName),
+  );
 
   const title = `First commit of ${fullName}`;
   const commit = data?.commits?.[0];
