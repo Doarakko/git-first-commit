@@ -3,4 +3,6 @@
 
 interface CloudflareEnv {
   DB: D1Database;
+  PUBLIC_URL: string;
+  ENV?: string;
 }

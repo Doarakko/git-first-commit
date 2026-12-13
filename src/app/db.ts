@@ -192,4 +192,19 @@ export class GitHubRepository {
 
     return results.map((row) => row as unknown as Repository);
   }
+
+  /** Every stored repository, most-starred first, for sitemap.xml. */
+  public async ListRepositoryPaths(): Promise<
+    { username: string; name: string; updatedAt: string | null }[]
+  > {
+    const { results } = await this.db
+      .prepare(
+        `SELECT username, name, updated_at as updatedAt
+				FROM repositories
+				ORDER BY star_count DESC
+				LIMIT 50000`,
+      )
+      .all<{ username: string; name: string; updatedAt: string | null }>();
+    return results ?? [];
+  }
 }
