@@ -41,6 +41,11 @@
     "@types/react-dom": "19.3.0",
     "@node-minify/core": {
       "glob": "^10.5.0"
-    }
+    },
+    "terser": "5.51.4"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true
   }
 }
