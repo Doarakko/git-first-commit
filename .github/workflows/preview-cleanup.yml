@@ -27,7 +27,7 @@ jobs:
         run: |
           set -uo pipefail
           worker="git-first-commit-pr-${PR}"
-          if out=$(npx --yes wrangler delete --name "${worker}" --force 2>&1); then
+          if out=$(npx --yes wrangler@4.171.0 delete --name "${worker}" --force 2>&1); then
             echo "deleted ${worker}"
             exit 0
           fi
