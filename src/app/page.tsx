@@ -1,43 +1,33 @@
-"use client";
-import { useEffect, useState } from "react";
 import "./globals.css";
 import RepositoryCardList from "@/components/RepositoryCardList";
-import type { Repository } from "@/types";
+import { SITE_URL } from "@/constants";
+import { loadFeatured } from "./[username]/[repositoryName]/data";
 
-export default function Home() {
-  const [repositories, setRepositories] = useState<Repository[]>([]);
-  const [loading, setLoading] = useState(true);
+// Rendered on the server so the featured repositories are links in the HTML.
+// When this list was fetched after load, the home page had no link to any
+// repository page for a crawler to follow, and repository pages could only be
+// found through sitemap.xml.
+export const dynamic = "force-dynamic";
 
-  useEffect(() => {
-    const fetchRepositories = async () => {
-      try {
-        const response = await fetch("/api/repositories?limit=18");
-        if (!response.ok) {
-          console.error("Failed to fetch repositories");
-          return;
-        }
-        const data: { repositories: Repository[] } = await response.json();
-        setRepositories(data.repositories ?? []);
-      } catch (error) {
-        console.error("Error fetching repositories:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+// WebSite structured data is what Google reads for the site name shown in
+// results (https://developers.google.com/search/docs/appearance/site-names).
+const WEBSITE_JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Git First Commit",
+  url: `${SITE_URL}/`,
+});
 
-    fetchRepositories();
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="loader rounded-full border-4 border-t-4 border-gray-200 h-12 w-12" />
-      </div>
-    );
-  }
+export default async function Home() {
+  const repositories = await loadFeatured(18);
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col items-center px-4 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        // oxlint-disable-next-line react/no-danger -- a constant built from JSON.stringify, no user input
+        dangerouslySetInnerHTML={{ __html: WEBSITE_JSON_LD }}
+      />
       <div className="pb-24 animate-fade-in-up">
         <h2 className="text-xl font-bold pt-4 pb-2 pl-2 text-gray-700">
           Featured
