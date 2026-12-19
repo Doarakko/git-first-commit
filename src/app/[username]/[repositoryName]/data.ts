@@ -25,10 +25,10 @@ export const loadRepository = cache(
   },
 );
 
-export const loadFeatured = cache(async () => {
+export const loadFeatured = cache(async (limit = 12) => {
   try {
     const { env } = await getCloudflareContext({ async: true });
-    return await new GitHubRepository(env.DB).GetRandomRepositories(12);
+    return await new GitHubRepository(env.DB).GetRandomRepositories(limit);
   } catch (error) {
     console.error("loadFeatured:", error);
     return [];
