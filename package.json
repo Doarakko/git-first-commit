@@ -34,7 +34,7 @@
     "postcss": "8.5.34",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
-    "wrangler": "4.171.0"
+    "wrangler": "4.177.0"
   },
   "overrides": {
     "@types/react": "19.3.3",
