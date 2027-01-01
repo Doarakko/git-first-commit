@@ -16,8 +16,8 @@
     "d1:migrate:remote": "wrangler d1 migrations apply git-first-commit --remote"
   },
   "dependencies": {
-    "@next/third-parties": "16.5.0",
-    "next": "16.5.0",
+    "@next/third-parties": "16.5.3",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -26,18 +26,18 @@
     "@octokit/types": "19.0.0",
     "@opennextjs/cloudflare": "1.20.20",
     "@tailwindcss/postcss": "4.3.5",
-    "@types/node": "26.6.11",
-    "@types/react": "19.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
-    "postcss": "8.5.34",
+    "postcss": "8.5.35",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
     "wrangler": "4.171.0"
   },
   "overrides": {
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@node-minify/core": {
       "glob": "^10.5.0"
